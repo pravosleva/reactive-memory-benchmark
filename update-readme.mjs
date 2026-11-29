@@ -43,6 +43,46 @@ const longestGcPause = [...rows].sort(
 const formatGcExample = (row) =>
   `${ row.Engine }: \`${ row['Minor GC (count)'] ?? 0 }× / ${ Number(row['GC Pause (ms)'] ?? 0).toFixed(2) } ms\``
 
+const shortLabel = (name) =>
+  name
+    .replace('@pravosleva/reactive-engine', 'r-engine')
+    .replace('@angular/core (Signals)', 'Angular')
+    .replace('@vue/reactivity', 'Vue')
+    .replace('$mol ($mol_wire_solo)', '$mol')
+    .replace('SolidJS 2 (@solidjs/signals)', 'Solid 2')
+    .replace('@preact/signals-core', 'Preact')
+    .replace('Reatom (@reatom/core)', 'Reatom')
+    .replace('Svelte 5 (Runes)', 'Svelte 5')
+    .replace('alien-signals', 'alien')
+
+const matrixHeader = [
+  `| Движок \\ Соперник | ${ rows.map((r) => `**${ shortLabel(r.Engine) }**`).join(' | ') } |`,
+  `| :--- | ${ rows.map(() => ':---:').join(' | ') } |`,
+].join('\n')
+
+const matrixRows = rows
+  .map((rowA) => {
+    const scoreA = Number(rowA['Memory Score (B)'])
+    const cells = rows.map((rowB) => {
+      if (rowA.Engine === rowB.Engine) return '`1.00×`'
+      const scoreB = Number(rowB['Memory Score (B)'])
+      const ratio = scoreA / Math.max(scoreB, 1)
+      const formatted = `${ ratio.toFixed(2) }×`
+      return ratio < 1 ? `**\`${ formatted }\`**` : `\`${ formatted }\``
+    })
+    return `| **${ shortLabel(rowA.Engine) }** | ${ cells.join(' | ') } |`
+  })
+  .join('\n')
+
+const pairwiseMatrixSection = [
+  '### Попарная матрица коэффициентов (`Memory Score` строки / столбца)',
+  '',
+  'Показывает, во сколько раз след памяти движка из **строки** меньше (**жирный шрифт**, `< 1.00×`) или больше (`> 1.00×`) каждого из остальных участников:',
+  '',
+  matrixHeader,
+  matrixRows,
+].join('\n')
+
 const asciiDiagram = [
   '```text',
   '================================================================================',
@@ -116,6 +156,8 @@ const markdown = `# reactive-memory-benchmark
 ${ tableHeader }
 ${ tableRows }
 
+${ pairwiseMatrixSection }
+
 ## 2. Методология и устройство тестов
 
 ${ asciiDiagram }
@@ -123,6 +165,7 @@ ${ asciiDiagram }
 ### Как интерпретировать метрики памяти
 
 * **\`Node (B)\` — статический вес одного реактивного узла** после двойного \`global.gc()\` (на графе из \`${ data.graphNodes.toLocaleString('ru-RU') }\` узлов). **Показывает, насколько компактны внутренние структуры движка** (интрузивные списки против \`Set\`/\`Map\` и замыканий).
+* **\`Create (ns/node)\` — среднее время создания и первичного связывания одного реактивного узла** в наносекундах на графе из \`10 000\` узлов. **Показывает скорость инициализации крупных форм, таблиц и SSR-запросов.**
 * **\`Tick Alloc (B)\` — чистые временные аллокации за 1 батч-тик** в Young Generation кучи V8 (за вычетом базового следа \`baseline\`). **Отражает, создаёт ли движок очереди, массивы уведомлений или замыкания на каждый тик.**
 * **\`Minor GC\` и \`GC Pause (ms)\` — количество срабатываний и суммарное время пауз сборщика мусора V8** (\`PerformanceObserver\` с \`entryTypes: ['gc']\`) на стресс-прогоне из \`${ (data.gcStressIterations ?? 50000).toLocaleString('ru-RU') }\` тиков (без принудительных \`global.gc()\`). **Показывает реальный характер «пилы» памяти:** короткоживущие однопоколенческие объекты (например, у ${ formatGcExample(mostFrequentGc) }) быстро заполняют Young Generation, но почти бесплатно выметаются *Scavenger*, тогда как задержка ссылок в долгоживущих структурах (например, у ${ formatGcExample(longestGcPause) }) резко увеличивает суммарное время пауз GC.
 * **\`Leak (B/cycle)\` — остаточная память после \`${ data.mountCycles.toLocaleString('ru-RU') }\` циклов создания и уничтожения динамического подграфа**, подписанного на долгоживущие корневые сигналы. **Значения \`≤ 1.00 B/cycle\` говорят о чистой отписке без висячих ссылок.**

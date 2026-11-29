@@ -32,6 +32,7 @@ echo "🧠 Запуск стенда reactive-memory-benchmark (Node.js v${CURRE
 echo "======================================================================"
 
 PACKAGES=(
+  "typescript"
   "@angular/core"
   "@pravosleva/reactive-engine"
   "@preact/signals-core"
@@ -127,7 +128,11 @@ else
 fi
 
 echo "[3/4] Прогрев V8 JIT и замер памяти в изолированных процессах..."
-node --expose-gc --conditions=browser "$PROJECT_DIR/run.mjs"
+if [ -f "$PROJECT_DIR/node_modules/.bin/tsc" ]; then
+  "$PROJECT_DIR/node_modules/.bin/tsc" --noEmit -p "$PROJECT_DIR/tsconfig.json"
+fi
+
+node --expose-gc --conditions=browser "$PROJECT_DIR/run.ts"
 
 echo "[4/4] Генерация SVG, PNG (2x Retina) и обновление README.md..."
 node "$PROJECT_DIR/generate-svg.mjs"

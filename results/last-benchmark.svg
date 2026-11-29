@@ -11,113 +11,113 @@
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
     <text x="42" y="34" fill="#10b981" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#1</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="700">alien-signals v3.2.1</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 251 B | Tick: 119.4 B | GC: <tspan fill="#38bdf8">1× (0.2ms)</tspan> | Leak: <tspan fill="#f87171">29.44 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 251.1 B (567.8 ns) | Tick: 123.1 B | GC: <tspan fill="#38bdf8">1× (0.4ms)</tspan> | Leak: <tspan fill="#f87171">26.70 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#10b981" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2629.2 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2633.8 B</text>
     <text x="942" y="32" text-anchor="end" fill="#10b981" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.00×</text>
   </g>
   <g transform="translate(0, 171)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#2</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@preact/signals-core v1.14.5</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 256.2 B | Tick: 276.4 B | GC: <tspan fill="#fb923c">4× (0.5ms)</tspan> | Leak: <tspan fill="#f87171">21.80 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 256.3 B (1013.1 ns) | Tick: 271.4 B | GC: <tspan fill="#fb923c">3× (0.4ms)</tspan> | Leak: <tspan fill="#f59e0b">16.10 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
-    <rect x="455" y="21" width="259" height="12" rx="4" fill="#3b82f6" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2838.6 B</text>
+    <rect x="455" y="21" width="260" height="12" rx="4" fill="#3b82f6" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2834.0 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.08×</text>
   </g>
   <g transform="translate(0, 227)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#3</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@vue/reactivity v3.5.46</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 328.7 B | Tick: 183.4 B | GC: <tspan fill="#38bdf8">1× (0.2ms)</tspan> | Leak: <tspan fill="#f87171">30.70 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 330.1 B (1276.1 ns) | Tick: 183.4 B | GC: <tspan fill="#38bdf8">1× (0.2ms)</tspan> | Leak: <tspan fill="#f87171">28.38 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="212" height="12" rx="4" fill="#3b82f6" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">3469.9 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">3484.7 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.32×</text>
   </g>
   <g transform="translate(0, 283)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#4</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">$mol ($mol_wire_solo) v1.0.1855</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 368.1 B | Tick: 582.8 B | GC: <tspan fill="#fb923c">36× (4.1ms)</tspan> | Leak: <tspan fill="#8b949e">0.00 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 368.8 B (2182.1 ns) | Tick: 581.5 B | GC: <tspan fill="#fb923c">36× (3.8ms)</tspan> | Leak: <tspan fill="#8b949e">0.00 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="173" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">4264.0 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">4269.5 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">1.62×</text>
   </g>
   <g transform="translate(0, 339)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#5</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@angular/core (Signals) v22.3.0</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 517.5 B | Tick: 119.4 B | GC: <tspan fill="#8b949e">0× (0.0ms)</tspan> | Leak: <tspan fill="#f87171">56.24 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 517.4 B (1535.2 ns) | Tick: 119.4 B | GC: <tspan fill="#8b949e">0× (0.0ms)</tspan> | Leak: <tspan fill="#f87171">33.38 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="139" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">5294.0 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">5293.5 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2.01×</text>
   </g>
   <g transform="translate(0, 395)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#6</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">SolidJS 2 (@solidjs/signals) v2.0.4</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 447.2 B | Tick: 1343.6 B | GC: <tspan fill="#fb923c">5× (11.8ms)</tspan> | Leak: <tspan fill="#f87171">96.31 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 447.1 B (2842.3 ns) | Tick: 1343.6 B | GC: <tspan fill="#fb923c">5× (10.9ms)</tspan> | Leak: <tspan fill="#f87171">88.80 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="127" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">5815.4 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">5814.8 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2.21×</text>
   </g>
   <g transform="translate(0, 451)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#7</text>
-    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@pravosleva/reactive-engine v3.0.5</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 606.9 B | Tick: 487.5 B | GC: <tspan fill="#fb923c">3× (0.5ms)</tspan> | Leak: <tspan fill="#f87171">31.91 B/cyc</tspan></text>
+    <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">@pravosleva/reactive-engine v3.0.6-alpha.1</text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 615.2 B (1683 ns) | Tick: 487.5 B | GC: <tspan fill="#fb923c">3× (0.5ms)</tspan> | Leak: <tspan fill="#f87171">32.24 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
-    <rect x="455" y="21" width="112" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6557.0 B</text>
-    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2.49×</text>
+    <rect x="455" y="21" width="111" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6639.3 B</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2.52×</text>
   </g>
   <g transform="translate(0, 507)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#8</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">MobX v7.1.7</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 522.2 B | Tick: 1544.7 B | GC: <tspan fill="#fb923c">9× (1.3ms)</tspan> | Leak: <tspan fill="#f87171">51.38 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 522.6 B (3092.7 ns) | Tick: 1544.5 B | GC: <tspan fill="#fb923c">9× (1.1ms)</tspan> | Leak: <tspan fill="#f87171">51.82 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="109" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6766.7 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6770.5 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">2.57×</text>
   </g>
   <g transform="translate(0, 563)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#9</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">Svelte 5 (Runes) v5.59.2</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 518 B | Tick: 2929.4 B | GC: <tspan fill="#fb923c">21× (93.8ms)</tspan> | Leak: <tspan fill="#f87171">128.20 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 518.1 B (1578.9 ns) | Tick: 2924 B | GC: <tspan fill="#fb923c">22× (102.2ms)</tspan> | Leak: <tspan fill="#f87171">111.51 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="91" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">8109.6 B</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">8104.8 B</text>
     <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">3.08×</text>
   </g>
   <g transform="translate(0, 619)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#0d1117" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#10</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">Reatom (@reatom/core) v1001.3.0</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 1620.1 B | Tick: 2000.8 B | GC: <tspan fill="#fb923c">18× (14.8ms)</tspan> | Leak: <tspan fill="#f87171">22.51 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 1620.1 B (5167.9 ns) | Tick: 2000.9 B | GC: <tspan fill="#fb923c">18× (14.2ms)</tspan> | Leak: <tspan fill="#f87171">29.74 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
-    <rect x="455" y="21" width="40" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">18201.3 B</text>
-    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6.92×</text>
+    <rect x="455" y="21" width="41" height="12" rx="4" fill="#64748b" />
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">18201.8 B</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">6.91×</text>
   </g>
   <g transform="translate(0, 675)">
     <rect x="20" y="2" width="940" height="50" rx="8" fill="#161b22" />
     <text x="42" y="34" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="15" font-weight="700">#11</text>
     <text x="80" y="27" fill="#f0f6fc" font-family="'DejaVu Sans', 'Inter', 'Liberation Sans', sans-serif" font-size="14" font-weight="500">Effector v23.5.2</text>
-    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 5836 B | Tick: 3379 B | GC: <tspan fill="#fb923c">40× (7.5ms)</tspan> | Leak: <tspan fill="#f87171">127.58 B/cyc</tspan></text>
+    <text x="80" y="45" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Node: 5828.9 B (20817.7 ns) | Tick: 3379 B | GC: <tspan fill="#fb923c">40× (8.0ms)</tspan> | Leak: <tspan fill="#f87171">111.92 B/cyc</tspan></text>
     <rect x="455" y="21" width="280" height="12" rx="4" fill="#21262d" />
     <rect x="455" y="21" width="12" height="12" rx="4" fill="#64748b" />
-    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">61738.6 B</text>
-    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">23.48×</text>
+    <text x="751" y="32" fill="#f0f6fc" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">61667.7 B</text>
+    <text x="942" y="32" text-anchor="end" fill="#8b949e" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="13" font-weight="700">23.41×</text>
   </g>
-  <text x="32" y="765" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Generated: 2026-11-27T17:27:28.570Z | Score = 10-node graph footprint + 1 batch tick alloc (lower is better)</text>
+  <text x="32" y="765" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Generated: 2026-11-29T15:26:18.518Z | Score = 10-node graph footprint + 1 batch tick alloc (lower is better)</text>
   <text x="32" y="783" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">GC (50k ticks): <tspan fill="#8b949e">0× silent</tspan> | <tspan fill="#38bdf8">1–2× fast Scavenger</tspan> | <tspan fill="#fb923c">&gt;2× frequent Minor GC / pauses</tspan></text>
   <text x="32" y="801" fill="#6e7681" font-family="'DejaVu Sans Mono', 'JetBrains Mono', 'Fira Code', 'Liberation Mono', monospace" font-size="11">Dispose Leak: <tspan fill="#8b949e">≤1 B/cyc clean</tspan> | <tspan fill="#f59e0b">1–20 B/cyc minor</tspan> | <tspan fill="#f87171">&gt;20 B/cyc retained subscriptions</tspan></text>
 </svg>

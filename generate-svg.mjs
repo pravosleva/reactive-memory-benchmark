@@ -53,7 +53,7 @@ const rowsSvg = rows
     const gcColor = minorGc === 0 ? '#8b949e' : minorGc <= 2 ? '#38bdf8' : '#fb923c'
 
     const titleText = r.Version ? `${ r.Engine } ${ r.Version }` : r.Engine
-    const subtitle = `Node: ${ r['Node (B)'] } B | Tick: ${ r['Tick Alloc (B)'] } B | GC: `
+    const subtitle = `Node: ${ r['Node (B)'] } B (${ r['Create (ns/node)'] ?? 0 } ns) | Tick: ${ r['Tick Alloc (B)'] } B | GC: `
 
     return [
       `  <g transform="translate(0, ${ y })">`,

@@ -5,9 +5,41 @@ import path from 'node:path'
 import { execFile } from 'node:child_process'
 import { PerformanceObserver, constants, performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
-import * as enginePkg from '@pravosleva/reactive-engine'
+import { AbstractService, ReactiveEngine } from '@pravosleva/reactive-engine'
 
-const { ReactiveEngine } = enginePkg
+interface RawEngineMetrics {
+  Engine: string
+  'Node (B)': number
+  'Create (ns/node)': number
+  'Tick Alloc (B)': number
+  'Minor GC (count)': number
+  'GC Pause (ms)': number
+  'Leak (B/cycle)': number
+  'Memory Score (B)': number
+  Version?: string
+}
+
+interface RankedEngineMetrics extends RawEngineMetrics {
+  Rank: number
+  Ratio: string
+}
+
+interface MemoryScenarios {
+  buildStaticGraph: (chains: number) => unknown[]
+  setupTickGraph: () => {
+    readSink: () => number
+    step: (i: number) => void
+    dispose?: () => void
+  }
+  runMountDisposeCycle: (cycles: number) => void | Promise<void>
+}
+
+interface EngineDefinition {
+  id: string
+  pkg: string
+  name: string
+  run: () => Promise<RawEngineMetrics>
+}
 
 function forceGc() {
   if (typeof global.gc === 'function') {
@@ -16,7 +48,7 @@ function forceGc() {
   }
 }
 
-function getPackageVersion(pkgName) {
+function getPackageVersion(pkgName: string) {
   if (!pkgName) return ''
   try {
     const pkgPath = path.join(process.cwd(), 'node_modules', ...pkgName.split('/'), 'package.json')
@@ -27,9 +59,9 @@ function getPackageVersion(pkgName) {
   }
 }
 
-function measureTickBaseline(iterations) {
+function measureTickBaseline(iterations: number) {
   let sink = 0
-  const dummyTick = (i) => {
+  const dummyTick = (i: number) => {
     sink += (i + 1) * 2
   }
   for (let i = 0; i < 500; i++) dummyTick(i)
@@ -47,7 +79,10 @@ function measureTickBaseline(iterations) {
   return minAlloc
 }
 
-async function measureMemoryProfile(name, scenarios) {
+async function measureMemoryProfile(
+  name: string,
+  scenarios: MemoryScenarios
+): Promise<RawEngineMetrics> {
   const { buildStaticGraph, setupTickGraph, runMountDisposeCycle } = scenarios
 
   // --------------------------------------------------------------------------
@@ -64,12 +99,16 @@ async function measureMemoryProfile(name, scenarios) {
 
   forceGc()
   const heapBeforeGraph = process.memoryUsage().heapUsed
+  const tCreateStart = performance.now()
   const retainedGraph = buildStaticGraph(CHAINS)
+  const createDurationMs = performance.now() - tCreateStart
   forceGc()
   const heapAfterGraph = process.memoryUsage().heapUsed
   assert.ok(retainedGraph.length > 0)
 
   const bytesPerNode = Math.max(0, (heapAfterGraph - heapBeforeGraph) / TOTAL_NODES)
+  const nsPerNode = Math.max(0, (createDurationMs * 1_000_000) / TOTAL_NODES)
+
   // Освобождаем статический граф перед следующим тестом
   retainedGraph.length = 0
   forceGc()
@@ -111,7 +150,9 @@ async function measureMemoryProfile(name, scenarios) {
 
   const gcObserver = new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
-      if (entry.detail?.flags === constants.NODE_PERFORMANCE_GC_FLAGS_FORCED) continue
+      const gcEntry = entry as PerformanceEntry & { detail?: { flags?: number; kind?: number } }
+      if (gcEntry.detail?.flags === constants.NODE_PERFORMANCE_GC_FLAGS_FORCED) continue
+
       gcCount++
       gcPauseMs += entry.duration
     }
@@ -157,6 +198,7 @@ async function measureMemoryProfile(name, scenarios) {
   return {
     Engine: name,
     'Node (B)': Number(bytesPerNode.toFixed(1)),
+    'Create (ns/node)': Number(nsPerNode.toFixed(1)),
     'Tick Alloc (B)': Number(bestTickAlloc.toFixed(1)),
     'Minor GC (count)': gcCount,
     'GC Pause (ms)': Number(gcPauseMs.toFixed(2)),
@@ -177,7 +219,7 @@ const ENGINES = [
       return await measureMemoryProfile('@pravosleva/reactive-engine', {
         buildStaticGraph: (chains) => {
           const engine = new ReactiveEngine()
-          const keep = [engine]
+          const keep: unknown[] = [engine]
           let sink = 0
           for (let i = 0; i < chains; i++) {
             const s = engine.signal(i)
@@ -206,14 +248,14 @@ const ENGINES = [
           })
           return {
             readSink: () => sink,
-            step: (i) => {
+            step: (i: number) => {
               engine.batch(() => {
                 a.value = i + 2
                 b.value = i + 3
               })
             },
             dispose: () => {
-              if (typeof stop === 'function') stop()
+              stop()
             },
           }
         },
@@ -228,8 +270,7 @@ const ENGINES = [
               sink += c.value
             })
             rootA.value = i
-            if (typeof stop === 'function') stop()
-            else if (stop && typeof stop.dispose === 'function') stop.dispose()
+            stop()
           }
           assert.ok(sink > 0)
         },
@@ -242,6 +283,8 @@ const ENGINES = [
     name: '@vue/reactivity',
     run: async () => {
       const { ref, computed, effect, effectScope } = await import('@vue/reactivity')
+      type VueRef<T> = import('@vue/reactivity').Ref<T>
+      type VueComputed<T> = import('@vue/reactivity').ComputedRef<T>
       return await measureMemoryProfile('@vue/reactivity', {
         buildStaticGraph: (chains) => {
           const keep = []
@@ -260,9 +303,11 @@ const ENGINES = [
         },
         setupTickGraph: () => {
           const scope = effectScope()
-          let a, b, c5
+          let a!: VueRef<number>
+          let b!: VueRef<number>
+          let c5!: VueComputed<number>
           let sink = 0
-          const queue = new Set()
+          const queue = new Set<() => void>()
           const flush = () => {
             for (const job of queue) {
               queue.delete(job)
@@ -344,7 +389,7 @@ const ENGINES = [
           return keep
         },
         setupTickGraph: () => {
-          const queue = new Set()
+          const queue = new Set<{ run: () => void }>()
           const flush = () => {
             for (const w of queue) {
               queue.delete(w)
@@ -477,8 +522,8 @@ const ENGINES = [
       const molWirePkg = await import('mol_wire_lib')
       const Solo = molWirePkg.default?.$mol_wire_solo ?? molWirePkg.$mol_wire_solo
       const Fiber = molWirePkg.default?.$mol_wire_fiber ?? molWirePkg.$mol_wire_fiber
-      const mem = (proto, key) => {
-        const desc = Object.getOwnPropertyDescriptor(proto, key)
+      const mem = (proto: object, key: string) => {
+        const desc = Object.getOwnPropertyDescriptor(proto, key)!
         Object.defineProperty(proto, key, Solo(proto, key, desc))
       }
 
@@ -486,7 +531,8 @@ const ENGINES = [
         buildStaticGraph: (chains) => {
           let sink = 0
           class Chain {
-            constructor(init) {
+            private _init: number
+            constructor(init: number) {
               this._init = init
             }
             s(next = this._init) {
@@ -555,11 +601,15 @@ const ENGINES = [
           mem(Root.prototype, 'rootB')
 
           class SubGraph {
-            constructor(root, offset) {
+            private root: Root
+            private offset: number
+            constructor(root: Root, offset: number) {
               this.root = root
               this.offset = offset
             }
-            c() { return this.root.rootA() + this.root.rootB() + this.offset }
+            c() {
+              return this.root.rootA() + this.root.rootB() + this.offset
+            }
             e() { sink += this.c() }
           }
           mem(SubGraph.prototype, 'c')
@@ -571,8 +621,8 @@ const ENGINES = [
             sub.e()
             root.rootA(i)
             sub.e()
-            sub.e.destructor?.()
-            sub.c.destructor?.()
+            ;(sub.e as unknown as { destructor?: () => void }).destructor?.()
+            ;(sub.c as unknown as { destructor?: () => void }).destructor?.()
             if (typeof Fiber?.sync === 'function') Fiber.sync()
           }
           assert.ok(sink > 0)
@@ -586,11 +636,11 @@ const ENGINES = [
     name: 'SolidJS 2 (@solidjs/signals)',
     run: async () => {
       const solidMod = await import('@solidjs/signals')
-      const { createSignal, createMemo, createEffect, createRoot } = solidMod
-      const doFlush = solidMod.flush ?? solidMod.flushSync ?? (() => { })
+      const { createSignal, createMemo, createEffect, createRoot, flush } = solidMod
+      const doFlush = flush
       return await measureMemoryProfile('SolidJS 2 (@solidjs/signals)', {
         buildStaticGraph: (chains) => {
-          const keep = []
+          const keep: unknown[] = []
           let sink = 0
           createRoot((dispose) => {
             keep.push(dispose)
@@ -640,7 +690,7 @@ const ENGINES = [
           const [rootB] = createSignal(2)
           let sink = 0
           for (let i = 0; i < cycles; i++) {
-            let disposeRoot
+            let disposeRoot: (() => void) | undefined
             createRoot((dispose) => {
               disposeRoot = dispose
               const c = createMemo(() => rootA() + rootB() + i)
@@ -886,7 +936,7 @@ const ENGINES = [
           return keep
         },
         setupTickGraph: () => {
-          const tick = createEvent()
+          const tick = createEvent<{ a: number; b: number }>()
           const $a = createStore(0).on(tick, (_, p) => p.a)
           const $b = createStore(0).on(tick, (_, p) => p.b)
           const $c1 = combine($a, $b, (a, b) => a + b)
@@ -914,7 +964,7 @@ const ENGINES = [
           }
         },
         runMountDisposeCycle: (cycles) => {
-          const setRootA = createEvent()
+          const setRootA = createEvent<number>()
           const $rootA = createStore(1).on(setRootA, (_, v) => v)
           const $rootB = createStore(2)
           let sink = 0
@@ -1009,6 +1059,7 @@ const ENGINES = [
     },
   },
 ]
+
 // ============================================================================
 // Режим дочернего воркера (--only=) vs Оркестратор
 // ============================================================================
@@ -1017,108 +1068,160 @@ if (onlyArg) {
   const targetId = onlyArg.slice('--only='.length)
   const entry = ENGINES.find((e) => e.id === targetId)
   if (!entry) {
-    process.stderr.write(`Unknown engine id: ${ targetId }\n`)
+    process.stderr.write(`Unknown engine id: ${targetId}\n`)
     process.exit(1)
   }
   try {
     const result = await entry.run()
     result.Version = getPackageVersion(entry.pkg)
-    process.stdout.write(`__RESULT__:${ JSON.stringify(result) }\n`)
+    process.stdout.write(`__RESULT__:${JSON.stringify(result)}\n`)
     process.exit(0)
   } catch (err) {
-    process.stderr.write(`${ err.message }\n`)
+    process.stderr.write(`${(err as Error).message}\n`)
     process.exit(1)
   }
 } else {
   const scriptPath = fileURLToPath(import.meta.url)
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+  const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
   const FRAMES = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
   const isTTY = Boolean(process.stdout.isTTY)
-  const runWorkerWithSpinner = (engine, index, total) =>
-    new Promise((resolve) => {
-      const prefix = `   [${ index + 1 }/${ total }] ${ engine.name }`
-      const startedAt = performance.now()
-      let frameIdx = 0
-      let timer = null
-      if (isTTY) {
-        timer = setInterval(() => {
-          const sec = ((performance.now() - startedAt) / 1000).toFixed(1)
-          const frame = FRAMES[frameIdx++ % FRAMES.length]
-          process.stdout.write(`\r\x1b[K${ prefix } ${ frame } (${ sec }s)`)
-        }, 80)
-      } else {
-        process.stdout.write(`${ prefix }... `)
-      }
-      execFile(
-        process.execPath,
-        ['--expose-gc', '--conditions=browser', scriptPath, `--only=${ engine.id }`],
-        { encoding: 'utf8' },
-        (err, stdout, stderr) => {
-          if (timer) clearInterval(timer)
-          if (isTTY) process.stdout.write('\r\x1b[K')
-          if (err) {
-            const errMsg = stderr?.toString().trim() || err.message
-            console.log(`${ prefix } ⛔ пропущен (${ errMsg })`)
-            resolve(null)
-            return
-          }
-          const markerLine = stdout
-            .split('\n')
-            .find((line) => line.startsWith('__RESULT__:'))
-          if (!markerLine) {
-            console.log(`${ prefix } ⛔ пропущен (нет строки результата от воркера)`)
-            resolve(null)
-            return
-          }
-          try {
-            const parsed = JSON.parse(markerLine.slice('__RESULT__:'.length))
-            console.log(
-              `${ prefix } ✔ (Node: ${ parsed['Node (B)'] } B | Tick: ${ parsed['Tick Alloc (B)'] } B | MinorGC: ${ parsed['Minor GC (count)'] }× / ${ parsed['GC Pause (ms)'] }ms | Leak: ${ parsed['Leak (B/cycle)'] } B)`
-            )
-            resolve(parsed)
-          } catch (parseErr) {
-            console.log(`${ prefix } ⛔ ошибка JSON (${ parseErr.message })`)
-            resolve(null)
-          }
+
+  class MemoryBenchmarkOrchestratorService extends AbstractService {
+    public rawResults = this.engine.signal<RawEngineMetrics[]>([], 'memoryBench:rawResults')
+    public processedCount = this.engine.signal<number>(0, 'memoryBench:processedCount')
+
+    public rankedResults = this.engine.computed<RankedEngineMetrics[]>(() => {
+      const list = [...this.rawResults.value]
+      if (list.length === 0) return []
+
+      list.sort((a, b) => a['Memory Score (B)'] - b['Memory Score (B)'])
+      const bestScore = list[0]['Memory Score (B)']
+
+      return list.map((row, idx) => ({
+        Rank: idx + 1,
+        ...row,
+        Ratio: `${(row['Memory Score (B)'] / Math.max(bestScore, 1)).toFixed(2)}×`,
+      }))
+    }, 'memoryBench:rankedResults')
+
+    public reportData = this.engine.computed(() => ({
+      timestamp: new Date().toISOString(),
+      nodeVersion: process.version,
+      platform: `${os.platform()} ${os.arch()}`,
+      cpuModel: os.cpus().at(0)?.model?.trim() || 'Unknown CPU',
+      graphNodes: 10000,
+      tickIterations: 5000,
+      gcStressIterations: 50000,
+      mountCycles: 2000,
+      isolatedProcesses: true,
+      results: this.rankedResults.value,
+    }), 'memoryBench:reportData')
+
+    private runWorkerWithSpinner(
+      engine: EngineDefinition,
+      index: number,
+      total: number
+    ): Promise<RawEngineMetrics | null> {
+      return new Promise((resolve) => {
+        const prefix = `   [${index + 1}/${total}] ${engine.name}`
+        const startedAt = performance.now()
+        let frameIdx = 0
+        let timer: NodeJS.Timeout | null = null
+
+        if (isTTY) {
+          timer = setInterval(() => {
+            const sec = ((performance.now() - startedAt) / 1000).toFixed(1)
+            const frame = FRAMES[frameIdx++ % FRAMES.length]
+            process.stdout.write(`\r\x1b[K${prefix} ${frame} (${sec}s)`)
+          }, 80)
+        } else {
+          process.stdout.write(`${prefix}... `)
         }
-      )
-    })
-  const results = []
-  for (let i = 0; i < ENGINES.length; i++) {
-    const res = await runWorkerWithSpinner(ENGINES[i], i, ENGINES.length)
-    if (res) results.push(res)
-    if (i < ENGINES.length - 1) {
-      if (isTTY) process.stdout.write('   ❄️  Пауза для стабилизации V8 (0.5s)...')
-      await sleep(500)
-      if (isTTY) process.stdout.write('\r\x1b[K')
+
+        execFile(
+          process.execPath,
+          ['--expose-gc', '--conditions=browser', scriptPath, `--only=${engine.id}`],
+          { encoding: 'utf8' },
+          (err, stdout, stderr) => {
+            if (timer) clearInterval(timer)
+            if (isTTY) process.stdout.write('\r\x1b[K')
+
+            if (err) {
+              const errMsg = stderr?.toString().trim() || err.message
+              console.log(`${prefix} ⛔ пропущен (${errMsg})`)
+              resolve(null)
+              return
+            }
+
+            const markerLine = stdout
+              .split('\n')
+              .find((line) => line.startsWith('__RESULT__:'))
+
+            if (!markerLine) {
+              console.log(`${prefix} ⛔ пропущен (нет строки результата от воркера)`)
+              resolve(null)
+              return
+            }
+
+            try {
+              const parsed = JSON.parse(
+                markerLine.slice('__RESULT__:'.length)
+              ) as RawEngineMetrics
+              console.log(
+                `${prefix} ✔ (Node: ${parsed['Node (B)']} B | Create: ${parsed['Create (ns/node)']} ns | Tick: ${parsed['Tick Alloc (B)']} B | MinorGC: ${parsed['Minor GC (count)']}× / ${parsed['GC Pause (ms)']}ms | Leak: ${parsed['Leak (B/cycle)']} B)`
+              )
+              resolve(parsed)
+            } catch (parseErr) {
+              console.log(`${prefix} ⛔ ошибка JSON (${(parseErr as Error).message})`)
+              resolve(null)
+            }
+          }
+        )
+      })
+    }
+
+    public async startAll(engines: readonly EngineDefinition[]): Promise<void> {
+      for (let i = 0; i < engines.length; i++) {
+        const res = await this.runWorkerWithSpinner(engines[i], i, engines.length)
+        this.engine.batch(() => {
+          if (res) {
+            this.rawResults.value = [...this.rawResults.value, res]
+          }
+          this.processedCount.value = i + 1
+        })
+
+        if (i < engines.length - 1) {
+          if (isTTY) process.stdout.write('   ❄️  Пауза для стабилизации V8 (0.5s)...')
+          await sleep(500)
+          if (isTTY) process.stdout.write('\r\x1b[K')
+        }
+      }
     }
   }
-  if (results.length === 0) {
+
+  // Инжектируем сервис-оркестратор и ждём завершения всех воркеров через when()
+  const orchestratorEngine = new ReactiveEngine()
+  const orchestrator = orchestratorEngine.inject(MemoryBenchmarkOrchestratorService)
+
+  void orchestrator.startAll(ENGINES)
+  await orchestratorEngine.when(() => orchestrator.processedCount.value === ENGINES.length)
+
+  if (orchestrator.rankedResults.value.length === 0) {
     console.error('\n❌ Ни один движок не прошёл замер.')
+    orchestratorEngine.destroy()
     process.exit(1)
   }
-  results.sort((a, b) => a['Memory Score (B)'] - b['Memory Score (B)'])
-  const bestScore = results.at(0)['Memory Score (B)']
-  const rankedResults = results.map((row, idx) => ({
-    Rank: idx + 1,
-    ...row,
-    Ratio: `${ (row['Memory Score (B)'] / Math.max(bestScore, 1)).toFixed(2) }×`,
-  }))
+
   console.log('\n🧠 Сравнение потребления памяти в изолированных процессах V8 (--expose-gc):\n')
-  console.table(rankedResults)
-  const reportData = {
-    timestamp: new Date().toISOString(),
-    nodeVersion: process.version,
-    platform: `${ os.platform() } ${ os.arch() }`,
-    cpuModel: os.cpus().at(0)?.model?.trim() || 'Unknown CPU',
-    graphNodes: 10000,
-    tickIterations: 5000,
-    mountCycles: 2000,
-    isolatedProcesses: true,
-    results: rankedResults,
-  }
+  console.table(orchestrator.rankedResults.value)
+
   const resultsDir = new URL('./results/', import.meta.url)
   fs.mkdirSync(resultsDir, { recursive: true })
-  fs.writeFileSync(new URL('./last-benchmark.json', resultsDir), JSON.stringify(reportData, null, 2))
+  fs.writeFileSync(
+    new URL('./last-benchmark.json', resultsDir),
+    JSON.stringify(orchestrator.reportData.value, null, 2)
+  )
+
+  // orchestratorEngine.destroy()
   process.exit(0)
 }
