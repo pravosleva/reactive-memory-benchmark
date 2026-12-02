@@ -1058,6 +1058,81 @@ const ENGINES = [
       })
     },
   },
+    {
+    id: 'lite-signal',
+    pkg: '@zakkster/lite-signal',
+    name: 'lite-signal (@zakkster/lite-signal)',
+    run: async () => {
+      const { createRegistry } = await import('@zakkster/lite-signal')
+      return await measureMemoryProfile('lite-signal (@zakkster/lite-signal)', {
+        buildStaticGraph: (chains) => {
+          const r = createRegistry({
+            maxNodes: Math.max(1024, chains * 4 + 256),
+            maxLinks: Math.max(4096, chains * 4 + 256),
+            prealloc: 'lazy',
+            onCapacityExceeded: 'grow',
+          })
+          const keep: unknown[] = [r]
+          let sink = 0
+          for (let i = 0; i < chains; i++) {
+            const s = r.signal(i)
+            const c1 = r.computed(() => s() + 1)
+            const c2 = r.computed(() => c1() * 2)
+            const e = r.effect(() => {
+              sink += c2()
+            })
+            keep.push(s, c1, c2, e)
+          }
+          assert.ok(sink >= 0)
+          return keep
+        },
+        setupTickGraph: () => {
+          const r = createRegistry()
+          const a = r.signal(0)
+          const b = r.signal(0)
+          const c1 = r.computed(() => a() + b())
+          const c2 = r.computed(() => c1() * 2)
+          const c3 = r.computed(() => c2() + a())
+          const c4 = r.computed(() => c3() - b())
+          const c5 = r.computed(() => c1() + c4())
+          let sink = 0
+          const stop = r.effect(() => {
+            sink = c5()
+          })
+          return {
+            readSink: () => sink,
+            step: (i) => {
+              r.batch(() => {
+                a.set(i + 2)
+                b.set(i + 3)
+              })
+            },
+            dispose: () => {
+              stop()
+              r.destroy()
+            },
+          }
+        },
+        runMountDisposeCycle: (cycles) => {
+          const r = createRegistry()
+          const rootA = r.signal(1)
+          const rootB = r.signal(2)
+          let sink = 0
+          for (let i = 0; i < cycles; i++) {
+            const c = r.computed(() => rootA() + rootB() + i)
+            const stop = r.effect(() => {
+              sink += c()
+            })
+            rootA.set(i)
+            stop()
+            r.dispose(c)
+          }
+          assert.ok(sink > 0)
+          r.destroy()
+        },
+      })
+    },
+  },
 ]
 
 // ============================================================================

@@ -21,6 +21,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@solidjs/signals": "^2.0.4",
     "@vue/reactivity": "^3.5.46",
+    "@zakkster/lite-signal": "^1.6.0",
     "alien-signals": "^3.2.1",
     "effector": "^23.5.2",
     "mobx": "^7.1.8",

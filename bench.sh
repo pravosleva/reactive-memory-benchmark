@@ -41,6 +41,7 @@ PACKAGES=(
   "@solidjs/signals"
   "@vue/reactivity"
   "@vue/shared"
+  "@zakkster/lite-signal"
   "alien-signals"
   "effector"
   "mobx"
