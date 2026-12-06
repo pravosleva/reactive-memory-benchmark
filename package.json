@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@angular/core": "^22.3.0",
-    "@pravosleva/reactive-engine": "3.0.7-beta.3",
+    "@pravosleva/reactive-engine": "3.1.1-alpha.0",
     "@preact/signals-core": "^1.14.5",
     "@reatom/core": "^1001.3.0",
     "@resvg/resvg-js": "^2.6.2",
