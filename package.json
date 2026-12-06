@@ -11,7 +11,8 @@
     "bench": "bash bench.sh",
     "report": "node generate-svg.mjs && node generate-png.mjs && node update-readme.mjs",
     "upd:readme": "node ~/projects/reactive-memory-benchmark/update-readme.mjs",
-    "upd:svg-png": "node generate-svg.mjs && node generate-png.mjs"
+    "upd:svg-png": "node generate-svg.mjs && node generate-png.mjs",
+    "_check": "node --expose-gc --conditions=browser run.ts --only=lite-signal"
   },
   "dependencies": {
     "@angular/core": "^22.3.0",
